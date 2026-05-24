@@ -65,6 +65,8 @@ When starting a task, always check for if there are any relevant skill files to 
 
 Agents never run their own builds, the user does it themselves. Agents may check automated linters.
 
+The root `swarm.cmd` menu is a human-facing Windows helper for common local actions like launch, build, browser open, status, and build artifact cleanup. Agents may inspect it, but should not use it to run builds or launch the app.
+
 ## Tests
 
 This repo is complex, and made of many interlinked parts not easily mockable, and heavily depends on slow expensive GPU operations.
@@ -80,6 +82,7 @@ Seek to always make the minimum possible change necessary to achieve a goal. Swa
 This project contains multiple parts all in one repo. Please observe unique expectations for each section.
 
 - `*.sh`, `*.bat`, `*.ps1`, `launchtools/`: these are fundamental launchers near the repo root, please handle with maximum caution.
+- `swarm.cmd`: optional local Windows menu for developers; keep it limited to direct recurring commands.
 - `Data/`, `Output/`, `Models/`: these are local user data folders, never touch their content, without exception.
 - `src/bin`, `src/obj`, `.vs/`, `.git/`: auto-generated, never touch.
 - `docs/`: general user documentation.
